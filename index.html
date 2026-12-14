@@ -583,8 +583,8 @@ const CONTACT = { phone:'081-459-7966', line:'nasaboy2', wechat:'wxid_bxkxgjv7qq
    💰 ราคา (แก้ตัวเลขได้ที่นี่)
    ========================================================= */
 const PRICING = {
-  promo:  { base3:3900, extraHr:1000, day8:7500, autoFrom:7, runPer3h:0, fuelHrMoving:400, fuelInDayPkg:true },  // โปร: ฟรีค่าคนขับ คิดค่าน้ำมันรถ+ปั่นไฟ ชม.ละ 400 เมื่อขับวิ่งแห่ (เหมาวัน 8 ชม. รวมน้ำมันแล้ว)
-  normal: { base3:5000, extraHr:1000, day8:9000, autoFrom:7, runPer3h:1000, fuelHrMoving:0 }
+  promo:  { base3:3900, extraHr:1000, day8:7500, autoFrom:3, runPer3h:0, fuelHrMoving:400, fuelInDayPkg:true },  // โปร: ฟรีค่าคนขับ คิดค่าน้ำมันรถ+ปั่นไฟ ชม.ละ 400 เมื่อขับวิ่งแห่ (เหมาวัน 8 ชม. รวมน้ำมันแล้ว)
+  normal: { base3:5000, extraHr:1000, day8:9000, autoFrom:3, runPer3h:1000, fuelHrMoving:0 }
 };
 
 /* =========================================================
@@ -949,7 +949,7 @@ function calc(){
   // auto package notice
   const ap = $('#autoPkg');
   if(r.isPkg){
-    ap.innerHTML = t('auto',{s:fmt(r.saving)}) + (h===7 ? t('auto7') : '') + (h>8 ? t('auto8') : '');
+    ap.innerHTML = t('auto',{s:fmt(r.saving)}) + (h<8 ? t('auto7') : '') + (h>8 ? t('auto8') : '');
     ap.classList.remove('hidden');
   } else ap.classList.add('hidden');
 
