@@ -407,6 +407,7 @@ tailwind.config = {
     <div class="mt-6 glass rounded-3xl p-5 sm:p-7 reveal">
       <h3 class="font-bold text-lg flex items-center gap-2"><span class="text-gold">✦</span><span data-i18n="incl.title"></span></h3>
       <div class="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3" id="inclGrid"></div>
+      <p class="mt-3 text-xs text-white/55" data-i18n="incl.note"></p>
     </div>
   </div>
 </section>
@@ -582,8 +583,8 @@ const CONTACT = { phone:'081-459-7966', line:'nasaboy2', wechat:'wxid_bxkxgjv7qq
    💰 ราคา (แก้ตัวเลขได้ที่นี่)
    ========================================================= */
 const PRICING = {
-  promo:  { base3:3900, extraHr:1000, day8:7500, autoFrom:7, runPer3h:0 },
-  normal: { base3:5000, extraHr:1000, day8:9000, autoFrom:7, runPer3h:1000 }
+  promo:  { base3:3900, extraHr:1000, day8:7500, autoFrom:7, runPer3h:0, fuelHrMoving:400 },  // โปร: ฟรีค่าคนขับ แต่คิดค่าน้ำมันรถ+ปั่นไฟ ชม.ละ 400 เมื่อขับวิ่งแห่
+  normal: { base3:5000, extraHr:1000, day8:9000, autoFrom:7, runPer3h:1000, fuelHrMoving:0 }
 };
 
 /* =========================================================
@@ -614,9 +615,9 @@ th:{
   'pf.c2t':'🎨 ตัวอย่างงาน 7 ประเภท','pf.c2d':'แต่งงาน บวช รับปริญญา วันเกิด ศิลปิน คาเฟ่ และอีเวนต์','pf.zoom':'ดูภาพเต็ม',
   'vid.title':'คลิปหน้างานจริง','vid.sub':'ดูบรรยากาศจอ LED ตอนใช้งานจริง ภาพคมชัดแค่ไหนดูเองได้เลย','vid.more':'ดูคลิปทั้งหมดบน TikTok','vid.ph':'คลิปกำลังจะมาเร็วๆ นี้','vid.play':'แตะเพื่อเล่น',
   'calc.title':'คำนวณราคาค่าเช่าอัตโนมัติ','calc.sub':'เลือกตัวเลือกด้านล่าง ราคาจะอัปเดตทันที แล้วกดคัดลอกส่งให้แอดมินได้เลย',
-  'calc.pkg':'เลือกแพ็กเกจราคา','calc.limited':'จำนวนจำกัด','calc.promo':'🔥 โปรพิเศษ 10 ท่านแรก','calc.promoD':'เริ่ม 3,900 บ. · วิ่งแห่ไม่คิดเพิ่ม','calc.normal':'ราคาปกติ','calc.normalD':'เริ่ม 5,000 บ. / 3 ชม.',
+  'calc.pkg':'เลือกแพ็กเกจราคา','calc.limited':'จำนวนจำกัด','calc.promo':'🔥 โปรพิเศษ 10 ท่านแรก','calc.promoD':'เริ่ม 3,900 บ. · ฟรีค่าคนขับวิ่งแห่','calc.normal':'ราคาปกติ','calc.normalD':'เริ่ม 5,000 บ. / 3 ชม.',
   'calc.mode':'รูปแบบการวิ่งงาน','calc.stat':'จอดนิ่งประจำจุด','calc.statD':'Stationary · จอดหน้างาน','calc.move':'ขับวิ่งแห่โปรโมต',
-  'calc.moveFree':'Moving · โปร: ไม่คิดค่าวิ่ง','calc.moveFee':'Moving · +1,000 บ./ทุก 3 ชม.',
+  'calc.moveFree':'Moving · โปร: ฟรีค่าคนขับ + ค่าน้ำมัน 400 บ./ชม.','calc.moveFee':'Moving · +1,000 บ./ทุก 3 ชม.',
   'calc.hours':'ระยะเวลาใช้งาน','calc.area':'พื้นที่ให้บริการ','calc.bkk':'กรุงเทพฯ และปริมณฑล','calc.bkkD':'✓ ฟรีค่าเดินทาง','calc.up':'ต่างจังหวัด','calc.upD':'+ ค่าเดินทางตามระยะทาง',
   'calc.upNote':'มีค่าเดินทางเพิ่มเติมตามระยะทาง กรุณาสอบถามแอดมิน',
   'calc.details':'รายละเอียดงาน (ไม่บังคับ)','calc.date':'วันที่จัดงาน','calc.event':'ประเภทงาน','calc.eventPh':'— เลือกประเภทงาน —',
@@ -625,7 +626,7 @@ th:{
   'calc.copy':'คัดลอกรายละเอียดราคาเพื่อส่งแชท','calc.openChat':'เปิดแชท','calc.wechat':'WeChat ID',
   'calc.disclaimer':'* ราคาเบื้องต้น ยืนยันราคาและคิวว่างกับแอดมินอีกครั้ง',
   'tag.promo':'🔥 โปร 10 ท่านแรก','tag.normal':'ราคาปกติ',
-  'b.base':'ค่าเช่า 3 ชม.แรก','b.extra':'ชั่วโมงเพิ่ม ({n} ชม. × 1,000)','b.day8':'แพ็กเกจเหมาวัน 8 ชม.','b.run':'ค่าวิ่งแห่ ({n} รอบ × 1,000)','b.runFree':'ค่าวิ่งแห่ (โปร)','b.free':'ฟรี','b.travel':'ค่าเดินทาง','b.travelBkk':'ฟรี','b.travelUp':'สอบถามแอดมิน','b.usage':'ใช้งานได้',
+  'b.base':'ค่าเช่า 3 ชม.แรก','b.extra':'ชั่วโมงเพิ่ม ({n} ชม. × 1,000)','b.day8':'แพ็กเกจเหมาวัน 8 ชม.','b.run':'ค่าวิ่งแห่ ({n} รอบ × 1,000)','b.runFree':'ค่าคนขับรถแห่ (โปร)','b.fuel':'ค่าน้ำมันรถ + ปั่นไฟ ({n} ชม. × 400)','m.fuel':'⛽ ค่าน้ำมันรถ + ปั่นไฟ','b.free':'ฟรี','b.travel':'ค่าเดินทาง','b.travelBkk':'ฟรี','b.travelUp':'สอบถามแอดมิน','b.usage':'ใช้งานได้',
   'auto':'✨ <b>Smart Auto-Package:</b> ระบบปรับเป็น <b>แพ็กเกจเหมาวัน 8 ชม.</b> ให้อัตโนมัติ ประหยัดกว่าคิดรายชั่วโมง <b>{s} บาท</b>','auto7':' และได้ใช้งานเพิ่มเป็น 8 ชม.','auto8':' (เกิน 8 ชม. คิดเพิ่ม ชม.ละ 1,000 บาท)',
   'save':'ประหยัด {s} บาท','baht':'บาท','u.hr':'ชม.',
   'spec.title':'สเปกรถและสิ่งที่รวมในแพ็กเกจ','spec.sub':'จ่ายราคาเดียว พร้อมใช้งาน ไม่มีค่าใช้จ่ายแอบแฝง',
@@ -635,7 +636,7 @@ th:{
     ['⚡','เครื่องปั่นไฟในตัว','ไม่ต้องเสียบไฟบ้านก็ทำงานได้ จอดได้ทุกที่'],
     ['🎬','รองรับทุกไฟล์','ภาพนิ่ง วิดีโอ เพลง และการไลฟ์สด (Live Stream)']
   ],
-  'incl.title':'ราคารวมแล้ว','incl':['⛽ ค่าน้ำมันรถ','🔋 ค่าน้ำมันเครื่องปั่นไฟ','🧑‍✈️ ค่าคนขับ','💻 โน้ตบุ๊กควบคุมการเปิดไฟล์'],
+  'incl.title':'ราคารวมแล้ว','incl.note':'* แบบจอดนิ่งรวมค่าน้ำมันแล้ว · แบบขับวิ่งแห่ (โปร) ฟรีค่าคนขับ คิดค่าน้ำมันรถและเครื่องปั่นไฟตามจริง ชม.ละ 400 บาท','incl':['⛽ ค่าน้ำมันรถ','🔋 ค่าน้ำมันเครื่องปั่นไฟ','🧑‍✈️ ค่าคนขับ','💻 โน้ตบุ๊กควบคุมการเปิดไฟล์'],
   'terms.title':'เงื่อนไขการจอง',
   'terms':[['💳','มัดจำ 50%','เพื่อยืนยันวันและเวลา'],['📁','ส่งไฟล์ล่วงหน้า','ส่งภาพหรือวิดีโอล่วงหน้าอย่างน้อย 1 วัน'],['⏰','สแตนด์บายฟรี 1 ชม.','รถสแตนด์บายก่อนเวลางาน 1 ชม. ฟรี (ไม่นับรวมในชั่วโมงใช้งาน)']],
   'ct.title':'เช็กคิวว่าง / จองงาน','ct.sub':'ทักแชทหรือโทรหาแอดมินได้เลย ตอบไว ช่วยออกแบบงานให้ด้วย','ct.person':'ผู้ติดต่อ','ct.name':'คุณเดียร์ (Dear)','ct.tap':'แตะเพื่อโทรออกทันที','ct.copy':'คัดลอก','ct.add':'เพิ่มเพื่อน','ct.follow':'ติดตามผลงานของเรา',
@@ -670,9 +671,9 @@ cn:{
   'pf.c2t':'🎨 7 类活动示例','pf.c2d':'婚礼、出家、毕业、生日、明星应援、咖啡店及活动','pf.zoom':'查看大图',
   'vid.title':'真实现场视频','vid.sub':'看看 LED 屏实际使用效果，画面有多清晰一目了然','vid.more':'在 TikTok 查看全部视频','vid.ph':'视频即将上线','vid.play':'点击播放',
   'calc.title':'租金自动计算器','calc.sub':'选择以下选项，价格即时更新，一键复制发送给客服',
-  'calc.pkg':'选择价格套餐','calc.limited':'名额有限','calc.promo':'🔥 前10位客户特惠','calc.promoD':'฿3,900 起 · 巡游不加价','calc.normal':'常规价格','calc.normalD':'฿5,000 / 3小时 起',
+  'calc.pkg':'选择价格套餐','calc.limited':'名额有限','calc.promo':'🔥 前10位客户特惠','calc.promoD':'฿3,900 起 · 巡游免司机费','calc.normal':'常规价格','calc.normalD':'฿5,000 / 3小时 起',
   'calc.mode':'使用方式','calc.stat':'定点停靠','calc.statD':'Stationary · 活动现场停靠','calc.move':'巡游宣传',
-  'calc.moveFree':'Moving · 特惠：巡游免费','calc.moveFee':'Moving · 每3小时 +฿1,000',
+  'calc.moveFree':'Moving · 特惠：免司机费 + 油费 ฿400/小时','calc.moveFee':'Moving · 每3小时 +฿1,000',
   'calc.hours':'使用时长','calc.area':'服务区域','calc.bkk':'曼谷及周边','calc.bkkD':'✓ 免路费','calc.up':'外府','calc.upD':'+ 按距离收取路费',
   'calc.upNote':'外府需按距离另收路费，请咨询客服',
   'calc.details':'活动信息（选填）','calc.date':'活动日期','calc.event':'活动类型','calc.eventPh':'— 选择活动类型 —',
@@ -681,7 +682,7 @@ cn:{
   'calc.copy':'复制报价发送给客服','calc.openChat':'聊天','calc.wechat':'微信 ID',
   'calc.disclaimer':'* 以上为初步报价，价格与档期请与客服确认',
   'tag.promo':'🔥 前10位特惠','tag.normal':'常规价格',
-  'b.base':'前3小时租金','b.extra':'加时（{n} 小时 × 1,000）','b.day8':'8小时包天套餐','b.run':'巡游费（{n} 轮 × 1,000）','b.runFree':'巡游费（特惠）','b.free':'免费','b.travel':'路费','b.travelBkk':'免费','b.travelUp':'请咨询客服','b.usage':'可使用',
+  'b.base':'前3小时租金','b.extra':'加时（{n} 小时 × 1,000）','b.day8':'8小时包天套餐','b.run':'巡游费（{n} 轮 × 1,000）','b.runFree':'巡游司机费（特惠）','b.fuel':'车辆+发电机油费（{n} 小时 × 400）','m.fuel':'⛽ 车辆+发电机油费','b.free':'免费','b.travel':'路费','b.travelBkk':'免费','b.travelUp':'请咨询客服','b.usage':'可使用',
   'auto':'✨ <b>智能套餐：</b>系统已自动切换为 <b>8小时包天套餐</b>，比按小时计费节省 <b>฿{s}</b>','auto7':'，并可使用至8小时','auto8':'（超过8小时每小时加收 ฿1,000）',
   'save':'节省 ฿{s}','baht':'泰铢','u.hr':'小时',
   'spec.title':'车辆规格与套餐包含','spec.sub':'一口价，即到即用，无隐藏费用',
@@ -691,7 +692,7 @@ cn:{
     ['⚡','自带发电机','无需外接电源，任何地点都能停靠使用'],
     ['🎬','支持各类文件','图片、视频、音乐及直播（Live Stream）']
   ],
-  'incl.title':'价格已包含','incl':['⛽ 车辆油费','🔋 发电机油费','🧑‍✈️ 司机费用','💻 播放控制笔记本电脑'],
+  'incl.title':'价格已包含','incl.note':'* 定点停靠已含油费 · 巡游（特惠）免司机费，车辆及发电机油费按实际每小时 ฿400 计','incl':['⛽ 车辆油费','🔋 发电机油费','🧑‍✈️ 司机费用','💻 播放控制笔记本电脑'],
   'terms.title':'预订条款',
   'terms':[['💳','预付50%定金','确认日期与时间'],['📁','提前发送文件','至少提前1天发送图片或视频'],['⏰','免费待机1小时','活动前1小时免费到场待机（不计入使用时长）']],
   'ct.title':'查询档期 / 预订','ct.sub':'欢迎微信或电话联系，回复迅速，可协助设计画面','ct.person':'联系人','ct.name':'Dear（เดียร์）','ct.tap':'点击直接拨打','ct.copy':'复制','ct.add':'加好友','ct.follow':'关注我们',
@@ -726,9 +727,9 @@ en:{
   'pf.c2t':'🎨 7 event types','pf.c2d':'Weddings, ordinations, graduations, birthdays, artists, cafés and events','pf.zoom':'View full',
   'vid.title':'Real Event Clips','vid.sub':'See the LED screen in action — judge the picture quality for yourself','vid.more':'Watch all clips on TikTok','vid.ph':'Clips coming soon','vid.play':'Tap to play',
   'calc.title':'Instant Rental Price Calculator','calc.sub':'Pick your options — the price updates live. Copy the quote and send it to us in chat.',
-  'calc.pkg':'Choose a price plan','calc.limited':'Limited','calc.promo':'🔥 First-10 Special','calc.promoD':'From ฿3,900 · parade at no extra cost','calc.normal':'Regular Price','calc.normalD':'From ฿5,000 / 3 hrs',
+  'calc.pkg':'Choose a price plan','calc.limited':'Limited','calc.promo':'🔥 First-10 Special','calc.promoD':'From ฿3,900 · free parade driver','calc.normal':'Regular Price','calc.normalD':'From ฿5,000 / 3 hrs',
   'calc.mode':'How will the truck run?','calc.stat':'Stationary','calc.statD':'Parked at your venue','calc.move':'Moving Parade',
-  'calc.moveFree':'Promo: no driving fee','calc.moveFee':'+฿1,000 per 3 hrs',
+  'calc.moveFree':'Promo: free driver + fuel ฿400/hr','calc.moveFee':'+฿1,000 per 3 hrs',
   'calc.hours':'Duration','calc.area':'Service area','calc.bkk':'Bangkok & Vicinity','calc.bkkD':'✓ Free travel','calc.up':'Other Provinces','calc.upD':'+ travel fee by distance',
   'calc.upNote':'A travel fee applies based on distance — please ask our admin.',
   'calc.details':'Event details (optional)','calc.date':'Event date','calc.event':'Event type','calc.eventPh':'— Select event type —',
@@ -737,7 +738,7 @@ en:{
   'calc.copy':'Copy Quote to Send in Chat','calc.openChat':'Chat','calc.wechat':'WeChat ID',
   'calc.disclaimer':'* Preliminary price. Please confirm price and availability with our admin.',
   'tag.promo':'🔥 First-10 Special','tag.normal':'Regular',
-  'b.base':'First 3 hours','b.extra':'Extra hours ({n} × 1,000)','b.day8':'Full-day 8-hour package','b.run':'Parade fee ({n} × 1,000)','b.runFree':'Parade fee (promo)','b.free':'FREE','b.travel':'Travel','b.travelBkk':'FREE','b.travelUp':'Ask admin','b.usage':'Usage',
+  'b.base':'First 3 hours','b.extra':'Extra hours ({n} × 1,000)','b.day8':'Full-day 8-hour package','b.run':'Parade fee ({n} × 1,000)','b.runFree':'Parade driver (promo)','b.fuel':'Vehicle + generator fuel ({n} hrs × 400)','m.fuel':'⛽ Vehicle + generator fuel','b.free':'FREE','b.travel':'Travel','b.travelBkk':'FREE','b.travelUp':'Ask admin','b.usage':'Usage',
   'auto':'✨ <b>Smart Auto-Package:</b> switched to the <b>8-hour full-day package</b> — you save <b>฿{s}</b> vs hourly pricing','auto7':' and get a full 8 hours','auto8':' (+฿1,000 per hour beyond 8 hrs)',
   'save':'You save ฿{s}','baht':'THB','u.hr':'hrs',
   'spec.title':'Truck Specs & What\'s Included','spec.sub':'One price, ready to go, no hidden costs',
@@ -747,7 +748,7 @@ en:{
     ['⚡','Built-in generator','No mains power needed — park anywhere'],
     ['🎬','Plays everything','Images, video, music and live streaming']
   ],
-  'incl.title':'Price includes','incl':['⛽ Vehicle fuel','🔋 Generator fuel','🧑‍✈️ Driver','💻 Laptop for playback control'],
+  'incl.title':'Price includes','incl.note':'* Stationary includes fuel · Moving parade (promo): free driver, vehicle & generator fuel charged at ฿400/hr','incl':['⛽ Vehicle fuel','🔋 Generator fuel','🧑‍✈️ Driver','💻 Laptop for playback control'],
   'terms.title':'Booking Terms',
   'terms':[['💳','50% deposit','Confirms your date and time'],['📁','Send files early','Images or videos at least 1 day before'],['⏰','Free 1-hr standby','The truck arrives 1 hour early for free (not counted in usage)']],
   'ct.title':'Check Dates / Book Now','ct.sub':'Message or call us — quick replies, and we\'ll help design your screen too.','ct.person':'Contact','ct.name':'Khun Dear','ct.tap':'Tap to call','ct.copy':'Copy','ct.add':'Add','ct.follow':'Follow our work',
@@ -883,7 +884,8 @@ function priceFor(pkg, mode, h){
   }
   const rounds = Math.ceil(billed/3);
   const run = mode==='moving' ? P.runPer3h * rounds : 0;
-  return { base, run, rounds, total: base+run, billed, isPkg, saving, extraH: isPkg ? Math.max(0,h-8) : Math.max(0,h-3), hourly };
+  const fuel = mode==='moving' ? (P.fuelHrMoving||0) * billed : 0;
+  return { base, run, fuel, rounds, total: base+run+fuel, billed, isPkg, saving, extraH: isPkg ? Math.max(0,h-8) : Math.max(0,h-3), hourly };
 }
 
 let lastTotal = null, state = {};
@@ -910,7 +912,10 @@ function calc(){
     if(r.extraH) rows.push([t('b.extra',{n:r.extraH}), fmt(r.extraH*P.extraHr)]);
   }
   if(mode==='moving'){
-    rows.push(pkg==='promo' ? [t('b.runFree'), `<span class="text-emerald-300 font-bold">${t('b.free')}</span>`] : [t('b.run',{n:r.rounds}), fmt(r.run)]);
+    if(pkg==='promo'){
+      rows.push([t('b.runFree'), `<span class="text-emerald-300 font-bold">${t('b.free')}</span>`]);
+      rows.push([t('b.fuel',{n:r.billed}), fmt(r.fuel)]);
+    } else rows.push([t('b.run',{n:r.rounds}), fmt(r.run)]);
   }
   rows.push([t('b.travel'), area==='bkk' ? `<span class="text-emerald-300 font-bold">${t('b.travelBkk')}</span>` : `<span class="text-gold">${t('b.travelUp')}</span>`]);
   rows.push([t('b.usage'), `${r.billed} ${t('u.hr')}`]);
@@ -955,6 +960,7 @@ function buildQuote(){
     `${t('m.mode')}: ${mode==='moving' ? t('calc.move') : t('calc.stat')}`,
     `${t('m.hours')}: ${r.billed} ${t('u.hr')}${r.isPkg ? ' '+t('m.day8') : ''}`,
     `${t('m.area')}: ${area==='bkk' ? t('calc.bkk') : t('calc.up')+' ('+t('b.travelUp')+')'}`,
+    ...(r.fuel ? [`${t('m.fuel')}: ${fmt(r.fuel)} ${t('baht')} (${r.billed} ${t('u.hr')} × 400)`] : []),
     `${t('m.total')}: ${fmt(r.total)} ${t('baht')}`,
     `${t('m.deposit')}: ${fmt(Math.ceil(r.total/2))} ${t('baht')}`
   ];
